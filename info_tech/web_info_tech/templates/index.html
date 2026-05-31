@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Книги для вас</title>
+</head>
+<body>
+    <h1>Список книг</h1>
+    <form method="get">
+        <div>
+            <div>
+                <input type="text" name="search" placeholder="Поиск..." value="{{search_book}}">
+            </div>
+            <div>
+                <select name="genre">
+                    <option value="">Все жанры</option>
+                    {% for genre in genres %}
+                    <option value="{{genre.id}}" {% if genre_filter == genre.id %}selected{% endif %}>
+                        {{ genre.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </form>
+        <div>
+            <button  type="submit">Поиск</button>
+            {% if search_book or genre_filter %}
+                <a href="{% url 'index' %}">Сброс</a>
+            {% endif %}
+        </div>
+    <div>
+        <a href="{% url 'create_book' %}" >Добавить книгу</a>
+    </div>
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Автор</th>
+                    <th>Жанр</th>
+                    <th>ISBN</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.genre }}</td>
+                    <td>{{ book.isbn }}</td>
+                    <td>
+                        <a href="{% url 'edit_book' book.id %}">Редактировать</a>
+                        <a href="{% url 'delete_book' book.id %}">Удалить</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

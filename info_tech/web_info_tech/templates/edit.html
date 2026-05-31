@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Редактировать книгу</title>
+</head>
+<body>
+  <h1>Редактирование книги</h1>
+  <div>
+    <form method="post">
+      {% csrf_token %}
+      <div>
+        <label>Название книги</label>
+        <input type="text" name="title" value="{{book.title}}" required>
+      </div>
+      <div>
+        <label>Автор книги</label>
+        <input type="text" name="author" value="{{book.author}}" required>
+      </div>
+      <div>
+        <label>ISBN книги</label>
+        <input type="text" name="isbn" value="{{book.isbn}}" required>
+      </div>
+      <div>
+        <label>Жанр книги</label>
+        <select name="genre">
+          {% for genre in genres %}
+          <option value="{{genre.id}}" {% if genre_filter == genre.id %}selected{% endif %}>
+            {{ genre.name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <button type="submit">Обновить</button>
+        <a href="/">Отмена</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
